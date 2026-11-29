@@ -1,1 +1,33 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Match Mode — Visual Rulebook V13</title><style>html,body{margin:0;min-height:100%;background:#061a10;color:#eaf7ed;font-family:Arial,sans-serif}.loading{min-height:100vh;display:grid;place-items:center;text-align:center;padding:30px}.loading b{display:block;color:#dfff72;font-size:20px;margin-bottom:8px}.loading span{font-size:12px;color:#cfe5d4}</style></head><body><div class="loading"><div><b>LOADING VISUAL RULEBOOK V13</b><span>Preparing Left / Center / Right Goalkeeper Duel rules…</span></div></div><script>(async()=>{try{const r=await fetch('match-rules-v11.html?v=20261128names',{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);let html=await r.text();html=html.replace('</body>','<script src="match-rules-v12-patch.js?v=20261128names"><\/script><script src="match-rules-v13-patch.js?v=20261128names"><\/script></body>');document.open();document.write(html);document.close()}catch(e){document.body.innerHTML='<div class="loading"><div><b>RULEBOOK LOAD ERROR</b><span>Please refresh the page.</span></div></div>'}})();</script></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kickoff Showdown — Soccer Party Card Game</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#24384d;font:15px/1.65 Arial,Helvetica,sans-serif}.top{background:#172539;color:white;padding:14px 20px}.top a{color:white;text-decoration:none;font-weight:bold}.hero{background:#8b252b;color:#fff;padding:32px 20px}.hero div,main{max-width:1000px;margin:auto}.hero h1{font:900 clamp(32px,6vw,56px)/1.12 Arial,sans-serif;margin:4px 0 10px}.hero p{margin:0}main{padding:16px}section,.note{background:white;border:1px solid #d6dfe9;border-radius:14px;padding:20px;margin:14px 0}h2{font-size:21px;line-height:1.3;color:#8b252b;margin:0 0 12px}h3{font-size:16px;margin:0 0 5px}p{margin:6px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{border:1px solid #d6dfe9;background:#f7f9fc;border-radius:10px;padding:13px}.card p{margin:0}.important{border-left:4px solid #8b252b;padding:12px;background:#f9ecec}li+li{margin-top:6px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid #d6dfe9;vertical-align:top}a{color:#15518c}@media(max-width:600px){.grid{grid-template-columns:1fr}section,.note{padding:14px}th,td{padding:7px}}
+</style></head><body><nav class="top"><a href="index.html">← All game modes</a></nav>
+<header class="hero"><div><p>New edition · Rules under development</p><h1>KICKOFF SHOWDOWN</h1><p>Two teams. Two halves. Score more goals to win.</p></div></header><main>
+<div class="note"><strong>Card name guide:</strong> All card names appear in double quotation marks, for example, “SHOOT”, “DEFENSE” and “SOCCER”. Card types and general game terms are not card names.</div>
+<section id="setup"><h2>1 — SET UP THE GAME</h2><ol>
+<li>Make two equal teams: 2v2 or 3v3. Each team must have one “GOALKEEPER”. Roles are public.</li>
+<li>Shuffle the Action Cards and deal equal hands to the players on both teams. The exact number of cards per player is still under review.</li>
+<li>Shuffle the five Match Cards separately. Each team draws one card face-down. Set the remaining three face-down to one side.</li>
+<li>Shuffle the three Referee Cards separately. Each team draws one card face-down. Set the remaining card face-down to one side.</li>
+<li>Keep the Record Cards separate for scorekeeping. Set “SOCCER” aside until opening possession is decided.</li>
+</ol></section>
+<section id="match-flow"><h2>2 — FIRST HALF AND SECOND HALF</h2>
+<div class="grid"><article class="card"><h3>First half</h3><p>Play until neither team has a usable attacking card or legal attacking option. There is no normal drawing of Action Cards during play. If the team holding “SOCCER” has no available attacking option and the other team can attack, it must hand the ball to the other team.</p></article>
+<article class="card"><h3>Half-time break</h3><p>Collect all 64 Action Cards, including unused hands, discarded cards and any cards set aside. Shuffle them together and deal equal hands again. Reset each player's Role Card ability allowance for the second half. Keep the first-half score.</p></article>
+<article class="card"><h3>Second half</h3><p>Continue the match with the newly dealt Action Cards and refreshed role abilities. The Match Cards and Referee Cards do not refresh.</p></article>
+<article class="card"><h3>Full time</h3><p>When neither team can continue attacking, compare the combined scores from both halves. The team with more goals wins. If tied, play a penalty shootout.</p></article></div></section>
+<section id="halftime-reset"><h2>3 — WHAT RESETS AT HALF-TIME?</h2>
+<table><thead><tr><th>Card type</th><th>Second-half rule</th></tr></thead><tbody>
+<tr><td>Action Cards</td><td>Collect, shuffle and deal again.</td></tr>
+<tr><td>Role Cards</td><td>Keep current roles; each player can use their role ability once again.</td></tr>
+<tr><td>Match Cards</td><td>Do not reshuffle, redeal or refresh.</td></tr>
+<tr><td>Referee Cards</td><td>Do not reshuffle, redeal or refresh.</td></tr>
+<tr><td>Record Cards</td><td>Keep the score from the first half.</td></tr>
+</tbody></table>
+<p class="important"><strong>Only the Action Cards are reshuffled at half-time. Role abilities reset for the second half. Match Cards and Referee Cards do not refresh.</strong></p>
+</section>
+<section id="special-cards"><h2>4 — MATCH AND REFEREE CARDS</h2><p>Each Match Card and each Referee Card may be used only once per entire match, not once per half. Keep unused cards for the second half. Put used cards in a separate discard area; they cannot be used again during this match. Cards remaining in the two face-down supplies are not reshuffled or automatically dealt at half-time.</p></section>
+<section id="development"><h2>5 — RULES UNDER DEVELOPMENT</h2><p>The revised Action Card abilities, remaining role details and final dealing arrangement are still being developed. The previous Match Mode rulebook is retained separately as a reference, not as the current Kickoff Showdown rules.</p><a href="match-rules-legacy-v13.html">View the previous Match Mode rulebook (reference only)</a></section>
+</main></body></html>
