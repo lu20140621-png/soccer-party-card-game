@@ -8,7 +8,7 @@ const topSmall=$('.topbar .brand small');
 if(topSmall) topSmall.textContent='VISUAL RULEBOOK · V12';
 
 const heroText=$('.heroVisual .heroCopy > p');
-if(heroText) heroText.textContent='Complete Match Mode rules for 4 players (2v2) or 6 players (3v3): passing, defending, YELLOW timing, Goalkeeper mind games, and the five-kick Penalty Shootout.';
+if(heroText) heroText.textContent='Complete Match Mode rules for 4 players (2v2) or 6 players (3v3): passing, defending, YELLOW CARD! timing, Goalkeeper mind games, and the five-kick Penalty Shootout.';
 
 const quick=$('.quick');
 if(quick) quick.innerHTML=`
@@ -72,19 +72,19 @@ if(setup){
 const pass=$('#pass');
 if(pass){
   const h2=$('h2',pass); if(h2) h2.textContent='4. PASS — TACKLE INTERCEPTION';
-  const title=$('.visualTitle',pass); if(title) title.textContent='PASS → TACKLE → YELLOW OR TURNOVER';
+  const title=$('.visualTitle',pass); if(title) title.textContent='PASS → TACKLE → YELLOW CARD! OR TURNOVER';
   const vf=$('.visualFlow',pass);
   if(vf) vf.innerHTML=`
     <div class="flowStep"><span class="stepNo">1</span><img src="images/soccer-card.webp?v=20260904fix1" alt="Soccer"><b>DECLARE PASS</b><p>Choose a teammate. PASS costs no Action Card.</p></div><div class="flowArrow">→</div>
     <div class="flowStep window"><span class="stepNo">2</span><img src="images/tackle.webp?v=20260904tackle2" alt="Tackle"><b>OPPONENT MAY TACKLE</b><p>An opponent may play TACKLE during the pass to steal Soccer.</p></div><div class="flowArrow">→</div>
-    <div class="flowStep window"><span class="stepNo">3</span><img src="images/yellow-card.webp" alt="Yellow"><b>PASSER MAY YELLOW</b><p>YELLOW cancels that PASS TACKLE.</p></div><div class="flowArrow">→</div>
-    <div class="flowStep end"><span class="stepNo">4</span><img src="images/soccer-card.webp?v=20260904fix1" alt="Result"><b>RESOLVE</b><p>YELLOW → pass completes. No YELLOW → tackler wins Soccer.</p></div>`;
+    <div class="flowStep window"><span class="stepNo">3</span><img src="images/yellow-card.webp" alt="YELLOW CARD!"><b>PASSER MAY YELLOW CARD!</b><p>YELLOW CARD! cancels that PASS TACKLE.</p></div><div class="flowArrow">→</div>
+    <div class="flowStep end"><span class="stepNo">4</span><img src="images/soccer-card.webp?v=20260904fix1" alt="Result"><b>RESOLVE</b><p>YELLOW CARD! → pass completes. No YELLOW CARD! → tackler wins Soccer.</p></div>`;
   const ol=$('ol',pass);
-  if(ol) ol.innerHTML='<li>Only the Soccer holder may PASS.</li><li>PASS is free.</li><li>During PASS, an opponent may play TACKLE to steal Soccer.</li><li><b>Only YELLOW cancels a PASS TACKLE.</b> DRIBBLE PAST does not cancel it.</li><li>YELLOW cancels the TACKLE → PASS completes.</li><li>No YELLOW → TACKLE succeeds and the tackler immediately takes Soccer.</li><li>A SHOOT by the new ballholder starts fresh at the opponent\'s D1.</li>';
+  if(ol) ol.innerHTML='<li>Only the Soccer holder may PASS.</li><li>PASS is free.</li><li>During PASS, an opponent may play TACKLE to steal Soccer.</li><li><b>Only YELLOW CARD! cancels a PASS TACKLE.</b> DRIBBLE PAST does not cancel it.</li><li>YELLOW CARD! cancels the TACKLE → PASS completes.</li><li>No YELLOW CARD! → TACKLE succeeds and the tackler immediately takes Soccer.</li><li>A SHOOT by the new ballholder starts fresh at the opponent\'s D1.</li>';
   const ex=$('.example',pass); if(ex) ex.remove();
   let ruling=$('.ruling',pass);
   if(!ruling){ruling=document.createElement('p');ruling.className='ruling';pass.appendChild(ruling)}
-  ruling.innerHTML='<b>KEY:</b> PASS is free, but an opponent may TACKLE it. YELLOW is the counter; DRIBBLE is not.';
+  ruling.innerHTML='<b>KEY:</b> PASS is free, but an opponent may TACKLE it. YELLOW CARD! is the counter; DRIBBLE PAST is not.';
 }
 
 const shoot=$('#shoot');
@@ -111,7 +111,7 @@ if(shoot){
     <div class="line"><div class="key">GOALKEEPER</div><div class="val">The GK is different: at the goal the only defensive card choice is <b>DEFENSE</b>. Play DEFENSE → start the official Goalkeeper Duel. Do not play DEFENSE / have no DEFENSE → <b>automatic GOAL +1</b>.</div></div>`;
   if(ol) shoot.insertBefore(detail,ol);
 
-  if(ol) ol.innerHTML='<li>Ballholder plays SHOOT and spends the SHOOT card.</li><li>Start at D1.</li><li>Every field defender chooses DEFENSE, TACKLE, or NO DEFENSE.</li><li>NO DEFENSE clears that line immediately; no DRIBBLE is needed.</li><li>DEFENSE or TACKLE must fully resolve before play moves forward.</li><li>After the final active field line is cleared, go to the Goalkeeper.</li><li>GK plays DEFENSE → Goalkeeper Duel. GK does not play DEFENSE → automatic GOAL.</li>';
+  if(ol) ol.innerHTML='<li>Ballholder plays SHOOT and spends the SHOOT card.</li><li>Start at D1.</li><li>Every field defender chooses DEFENSE, TACKLE, or NO DEFENSE.</li><li>NO DEFENSE clears that line immediately; no DRIBBLE PAST is needed.</li><li>DEFENSE or TACKLE must fully resolve before play moves forward.</li><li>After the final active field line is cleared, go to the Goalkeeper.</li><li>GK plays DEFENSE → Goalkeeper Duel. GK does not play DEFENSE → automatic GOAL.</li>';
 
   const imp=$('.important',shoot);
   if(imp) imp.innerHTML='<b>FORMATION ORDER:</b> 2v2 = D1 → GK. 3v3 = D1 → D2 → GK.';
@@ -124,10 +124,10 @@ if(shoot){
 const yellow=$('#yellow');
 if(yellow){
   const can=$('.canBox ul',yellow);
-  if(can) can.innerHTML='<li><b>PASS exception:</b> the passer may cancel an opponent\'s TACKLE played during the PASS.</li><li>Cancel DRIBBLE on the current SHOOT line.</li><li>Cancel the current defender\'s TACKLE when played by the attacker.</li><li>Cancel another YELLOW in the same live SHOOT chain.</li><li>Follow the current SHOOT field line: D1, then D2 in 3v3.</li>';
+  if(can) can.innerHTML='<li><b>PASS exception:</b> the passer may cancel an opponent\'s TACKLE played during the PASS.</li><li>Cancel DRIBBLE PAST on the current SHOOT line.</li><li>Cancel the current defender\'s TACKLE when played by the attacker.</li><li>Cancel another YELLOW CARD! in the same live SHOOT chain.</li><li>Follow the current SHOOT field line: D1, then D2 in 3v3.</li>';
   const d2=$$('.line',yellow).find(r=>$('.key',r)?.textContent.trim()==='D2 LINE');
   if(d2){
-    const v=$('.val',d2);if(v)v.textContent='D2 exists only in 3v3. Once play moves to D2, the D1 YELLOW window closes. After D2, the next stage is Goalkeeper.';
+    const v=$('.val',d2);if(v)v.textContent='D2 exists only in 3v3. Once play moves to D2, the D1 YELLOW CARD! window closes. After D2, the next stage is Goalkeeper.';
   }
 
 }
