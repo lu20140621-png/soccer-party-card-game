@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071b31">
+<meta name="description" content="Reglas de Who’s the Keeper? de Soccer Showdown. Roles ocultos, tácticas de equipo y cartas especiales de partido y de árbitro.">
+<title>Soccer Showdown — ¿Quién es el portero?</title>
+<style>
+:root{--navy:#071b31;--navy2:#0d3458;--blue:#176eb1;--green:#168d55;--gold:#ffd75a;--lime:#dfff72;--ink:#18324f;--paper:#f5f9fc;--muted:#62788d;--line:#cbdceb;--red:#d94753;--purple:#7857b7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:linear-gradient(180deg,#eaf2f8,#f8fbfd 560px);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px max(16px,calc((100vw - 1120px)/2));background:#061829f2;color:#fff;border-bottom:2px solid #2c5d85;backdrop-filter:blur(12px)}
+.brand{font-weight:1000;font-size:12px;letter-spacing:.04em;text-decoration:none}
+.brand span{color:var(--gold)}
+.top a.back{padding:8px 11px;border-radius:9px;background:#123a62;color:#fff;text-decoration:none;font-size:10px;font-weight:900}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 80% 35%,#2d91d655 0 8%,transparent 36%),linear-gradient(135deg,#071b31,#0d365e 58%,#061827);color:#fff;border-bottom:6px solid var(--gold)}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(110deg,transparent 0 65px,#ffffff08 65px 67px,transparent 67px 132px)}
+.heroInner{position:relative;max-width:1120px;margin:auto;padding:42px 22px 38px}
+.kicker{font-size:10px;font-weight:1000;letter-spacing:.18em;color:var(--lime);text-transform:none}
+.hero h1{margin:10px 0 12px;font:clamp(42px,7vw,76px)/.94 Impact,"Arial Black",Arial,sans-serif;letter-spacing:.01em;text-shadow:4px 4px 0 #02101d}
+.hero p{max-width:760px;margin:0;color:#d9e8f5;font-size:15px;font-weight:700;line-height:1.6}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{padding:8px 11px;border:1px solid #6e9dc3;border-radius:999px;background:#0a2946d9;font-size:10px;font-weight:1000}
+.pill.gold{background:var(--gold);color:#493300;border-color:#d4a929}
+.wrap{max-width:1120px;margin:auto;padding:16px}
+.notice{padding:14px 16px;border-radius:14px;background:#fff7d9;border:1px solid #e2bd4d;color:#6c5100;font-size:13px;font-weight:800;line-height:1.55}
+.nav{display:flex;gap:7px;overflow-x:auto;padding:13px 0 7px}
+.nav a{flex:0 0 auto;padding:9px 12px;border-radius:10px;background:#123a73;color:#fff;text-decoration:none;font-size:10px;font-weight:950;white-space:nowrap}
+.section{scroll-margin-top:76px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:20px;margin:13px 0;box-shadow:0 7px 22px #17375711}
+.section h2{margin:0 0 12px;color:#123a73;font:1000 22px/1.15 "Arial Black",Arial,sans-serif}
+.section h3{margin:13px 0 6px;color:#174f81;font-size:16px}
+.section p,.section li{font-size:14px;line-height:1.6;color:#38536c;font-weight:600}
+.section ul,.section ol{padding-left:22px}
+.section li+li{margin-top:5px}
+.lead{font-size:15px!important}
+.rule{padding:13px 15px;margin:11px 0;border-radius:12px;background:#fff4c9;border:1px solid #e4b326;color:#705100;font-size:13px;line-height:1.55;font-weight:850}
+.info{padding:13px 15px;margin:11px 0;border-radius:12px;background:#edf7ff;border:1px solid #86b8df;color:#214d70;font-size:13px;line-height:1.55;font-weight:750}
+.warning{padding:13px 15px;margin:11px 0;border-radius:12px;background:#fff0f1;border:1px solid #eb9aa1;color:#8b2630;font-size:13px;line-height:1.55;font-weight:850}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{padding:15px;border:1px solid var(--line);border-radius:14px;background:#f7fbff}
+.card h3{margin:0 0 7px;font-size:15px}
+.card p{margin:0;font-size:13px}
+.tag{display:inline-block;margin:0 5px 5px 0;padding:5px 8px;border-radius:999px;background:#e7f0f8;color:#315a7c;font-size:10px;font-weight:1000;letter-spacing:.04em}
+.tag.blue{background:#e4f2ff;color:#135b91}
+.tag.green{background:#e4f7eb;color:#14643b}
+.tag.gold{background:#fff3c7;color:#795600}
+.tag.purple{background:#eee8ff;color:#59408f}
+.tag.red{background:#ffe8e9;color:#9b2834}
+.type{padding:15px;border-radius:15px;background:#f7fbff;border:1px solid var(--line)}
+.type h3{margin:0 0 8px;font-size:15px}
+.type .names{font-size:12px;line-height:1.8;color:#38536c;font-weight:800}
+.role{border-top:4px solid var(--blue)}
+.action{border-top:4px solid var(--green)}
+.referee{border-top:4px solid var(--purple)}
+.match{border-top:4px solid #d49a22}
+.soccer{border-top:4px solid #4b9bc8}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.step{padding:12px;border-radius:13px;background:#f7fbff;border:1px solid var(--line)}
+.step .n{display:grid;place-items:center;width:27px;height:27px;margin-bottom:8px;border-radius:50%;background:#123a73;color:white;font-weight:1000;font-size:12px}
+.step b{display:block;color:#123a73;font-size:12px}
+.step p{margin:5px 0 0;font-size:12px}
+.track{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.track .stage{padding:13px 8px;text-align:center;border-radius:13px;background:#f4f8fc;border:1px solid var(--line)}
+.stage strong{display:block;font-size:25px;color:#123a73}
+.stage small{display:block;margin-top:5px;font-size:10px;font-weight:900;color:#5a7186}
+.stage.reveal{background:#fff6d9;border-color:#e2bd4d}
+.stage.reveal strong{color:#9a6b00}
+.stage.out{background:#fff0f1;border-color:#e69ba2}
+.stage.out strong{color:#bb2938}
+.example{padding:14px;border-radius:14px;background:#071b31;color:white;margin:12px 0}
+.example h3{margin:0 0 9px;color:var(--gold)}
+.sequence{display:flex;align-items:center;gap:7px;overflow-x:auto;padding:6px 0}
+.seat{flex:0 0 auto;min-width:54px;padding:10px 12px;border-radius:11px;background:var(--blue);color:#fff;text-align:center;font-weight:1000}
+.seat.green{background:var(--green)}
+.seat.skip{background:#758494;opacity:.65;text-decoration:line-through}
+.arrow{flex:0 0 auto;color:var(--gold);font-weight:1000}
+.footer{padding:25px 10px;text-align:center;color:#6e8295;font-size:11px}
+@media(max-width:760px){.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.heroInner{padding:32px 16px}.section{padding:15px}}
+@media(max-width:520px){.wrap{padding:9px}.grid,.grid.three{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.track{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:48px}.hero p{font-size:13px}.section h2{font-size:19px}.section p,.section li{font-size:13px}}
+</style>
+
+<link rel="alternate" hreflang="en" href="../strategy-rulebook.html">
+<link rel="alternate" hreflang="es" href="../es/strategy-rulebook.html">
+<link rel="stylesheet" href="../language.css">
+<script defer src="../language.js"></script>
+</head>
+<body>
+
+<nav class="top ss-heading">
+  <a class="brand" href="index.html">Soccer <span>Showdown</span></a>
+  <a class="back" href="index.html">← Todos los modos</a>
+<div class="ss-languages" role="group" aria-label="Idioma"><a lang="en" hreflang="en" href="../strategy-rulebook.html">English</a><span lang="es" aria-current="true">Español</span></div></nav>
+
+<header class="hero">
+  <div class="heroInner">
+    <div class="kicker">Nueva edición · Reglamento</div>
+    <span class="ss-mode" lang="en">Who’s the Keeper?</span><h1>¿QUIÉN ES EL PORTERO?</h1>
+    <p>Jueguen en equipo, oculten sus roles y protejan a su portero. Sorprendan al rival con las cartas de partido y de árbitro en el momento justo.</p>
+    <div class="pills">
+      <span class="pill gold">5 roles</span>
+      <span class="pill">7 tipos de cartas de acción</span>
+      <span class="pill">5 tipos de cartas de partido</span>
+      <span class="pill">4 cartas de árbitro</span>
+      <span class="pill">2 grupos de cartas de marcador</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="info"><strong>Nombres de las cartas</strong> Los nombres entre comillas coinciden con las cartas en inglés, como “SHOOT”, “DEFENSE” y “SOCCER”. Los tipos de carta y los términos del juego van sin comillas.</div>
+
+<details class="ss-glossary"><summary>Guía de cartas · Inglés y español</summary><p>Busca el nombre en inglés que aparece en tu carta. El efecto de cada carta depende del modo de juego.</p><div class="ss-list"><div><h3>Cartas de acción</h3><dl><div><dt lang="en">SHOOT</dt><dd>Disparo</dd></div><div><dt lang="en">DRIBBLE PAST</dt><dd>Regate</dd></div><div><dt lang="en">DEFENSE</dt><dd>Defensa</dd></div><div><dt lang="en">BLOCK</dt><dd>Bloqueo</dd></div><div><dt lang="en">TACKLE</dt><dd>Entrada</dd></div><div><dt lang="en">COUNTERATTACK</dt><dd>Contraataque</dd></div><div><dt lang="en">YELLOW CARD</dt><dd>Tarjeta amarilla</dd></div></dl></div><div><h3>Cartas de rol</h3><dl><div><dt lang="en">GOALKEEPER</dt><dd>Portero</dd></div><div><dt lang="en">PLAYER</dt><dd>Jugador</dd></div><div><dt lang="en">FORWARD</dt><dd>Delantero</dd></div><div><dt lang="en">DEFENDER</dt><dd>Defensa</dd></div><div><dt lang="en">MIDFIELDER</dt><dd>Mediocampista</dd></div></dl></div><div><h3>Cartas de partido</h3><dl><div><dt lang="en">HALFTIME</dt><dd>Medio tiempo</dd></div><div><dt lang="en">SUBSTITUTION</dt><dd>Sustitución</dd></div><div><dt lang="en">CORNER KICK</dt><dd>Tiro de esquina</dd></div><div><dt lang="en">TEAM HUDDLE</dt><dd>Reunión de equipo</dd></div><div><dt lang="en">KICKOFF</dt><dd>Saque inicial</dd></div></dl></div><div><h3>Cartas de árbitro</h3><dl><div><dt lang="en">IDENTITY REVEAL</dt><dd>Revelación de identidad</dd></div><div><dt lang="en">VAR REVIEW</dt><dd>Revisión del VAR</dd></div><div><dt lang="en">PENALTY KICK</dt><dd>Penal</dd></div><div><dt lang="en">RED CARD</dt><dd>Tarjeta roja</dd></div></dl></div><div><h3>Cartas de marcador</h3><dl><div><dt lang="en">GOALS SCORED</dt><dd>Goles a favor</dd></div><div><dt lang="en">GOALS AGAINST</dt><dd>Goles en contra</dd></div></dl></div><div><h3>Carta de balón</h3><dl><div><dt lang="en">SOCCER</dt><dd>Balón</dd></div></dl></div></div></details>
+<nav class="nav" aria-label="Secciones de ¿Quién es el portero?"><a href="#setup">1 · Preparación</a><a href="#overview">2 · Objetivo</a><a href="#turns">3 · Tu turno</a><a href="#attack-flow">4 · Ataque</a><a href="#goal-flow">5 · Goles</a><a href="#reward-flow">6 · Premios y final</a><a href="#card-types">Tipos de cartas</a><a href="#roles">Habilidades de los roles</a><a href="#actions">Cartas de acción</a><a href="#match-cards">Cartas de partido</a><a href="#referee-cards">Cartas de árbitro</a><a href="#rewards">Premios especiales</a><a href="#substitution">“SUBSTITUTION”</a><a href="#possession">Posesión</a><a href="#goal-trackers">Cartas de marcador</a><a href="#quantities">Cantidad de cartas</a></nav>
+
+<section class="section" id="setup">
+<h2>1 — PREPARA LA PARTIDA PASO A PASO</h2>
+<p class="lead">Antes de robar cartas o empezar el primer turno, preparen la mesa entre todos.</p>
+<div class="rule"><strong>Paso 1 · Separen las cartas.</strong> Formen cinco grupos según el tipo de carta. Separen las de acción, las de rol, las de marcador, las de partido y las de árbitro. No las barajen todas juntas. Dividan las de marcador en dos grupos y dejen “SOCCER” aparte, como se indica a continuación.</div>
+<div class="grid three">
+
+<article class="type role"><h3>Cartas de rol</h3><p>Preparen dos juegos de cartas de rol, uno por equipo. Cada juego incluye “GOALKEEPER”, “PLAYER”, “FORWARD”, “DEFENDER” y “MIDFIELDER”.</p></article>
+
+<article class="type action"><h3>Cartas de acción</h3><p>“SHOOT”, “DRIBBLE PAST”, “DEFENSE”, “BLOCK”, “TACKLE”, “YELLOW CARD” y “COUNTERATTACK”. Barajen solo estas cartas para formar el mazo de acción.</p></article>
+
+<article class="type match"><h3>Cartas de partido</h3><p>“HALFTIME”, “SUBSTITUTION”, “CORNER KICK”, “TEAM HUDDLE” y “KICKOFF”. Barajen estas 5 cartas junto con las 4 de árbitro. Coloquen las 9 boca abajo en un solo mazo de cartas especiales para ambos equipos. Nadie recibe estas cartas al inicio.</p></article>
+
+<article class="type referee"><h3>Cartas de árbitro</h3><p>“IDENTITY REVEAL”, “VAR REVIEW”, “PENALTY KICK” y “RED CARD”. Barajen estas 4 cartas junto con las 5 de partido para formar el mazo de cartas especiales que comparten ambos equipos.</p></article>
+
+<article class="type role"><h3>Cartas de marcador · “GOALS AGAINST”</h3><p>Ordenen por valor las cartas “GOALS AGAINST” de +1, +2 y +3. Colóquenlas boca arriba al alcance de ambos equipos.</p></article>
+
+<article class="type action"><h3>Cartas de marcador · “GOALS SCORED”</h3><p>Ordenen por valor las cartas “GOALS SCORED” de +1, +2 y +3. Colóquenlas boca arriba en otra zona al alcance de ambos equipos. Manténganlas separadas de las de “GOALS AGAINST”.</p></article>
+
+<article class="type soccer"><h3>“SOCCER”</h3><p>Dejen aparte la única carta de posesión hasta decidir quién empieza.</p></article>
+</div>
+<div class="example"><h3>Preparación de la mesa · Cartas compartidas</h3><div class="grid three"><div class="card"><h3>Mazo de acción</h3><p>Boca abajo</p></div><div class="card"><h3>Descartes de acción</h3><p>Empieza vacío. Dejen aquí las cartas boca arriba al usarlas.</p></div><div class="card"><h3>“SOCCER”</h3><p>Aparte</p></div><div class="card"><h3>Mazo de cartas especiales</h3><p>Ambos equipos comparten un mazo de 9 cartas boca abajo. Barajen juntas las 5 de partido y las 4 de árbitro.</p></div><div class="card"><h3>Cartas de marcador</h3><p>Dos grupos separados, boca arriba y ordenados por valor, al alcance de ambos equipos</p></div></div></div>
+<div class="grid">
+
+<article class="card"><span class="tag blue">Paso 2</span><h3>Formen dos equipos</h3><p>Pueden jugar 4, 6 u 8 personas. Formen dos equipos iguales de 2, 3 o 4 jugadores. Siéntense en círculo, alternando jugadores de cada equipo. Mantengan ese orden. Si queda un lugar vacío, sáltenlo sin cambiar los demás. En este modo, la partida termina en cuanto se elimina a un portero.</p></article>
+
+<article class="card"><span class="tag blue">Paso 3</span><h3>Repartan una carta de rol por persona</h3><p>Preparen para cada equipo una carta “GOALKEEPER” y suficientes cartas de otros roles. Repartan una a cada jugador sin mostrársela al rival. Los compañeros pueden contarse sus roles en privado. Dejen las cartas de rol sobrantes aparte, boca abajo.</p></article>
+
+<article class="card"><span class="tag blue">Paso 4</span><h3>Barajen y repartan las cartas de acción</h3><p>Barajen solo las cartas de acción. Repartan 5 a cada jugador. Pongan las demás boca abajo en el centro para formar el mazo de acción. Dejen espacio al lado para los descartes de acción, que irán boca arriba.</p></article>
+
+<article class="card"><span class="tag blue">Paso 5</span><h3>Todos empiezan con cero goles</h3><p>Al inicio nadie recibe cartas “GOALS AGAINST” ni “GOALS SCORED”. Dejen ambos grupos de cartas de marcador boca arriba en el centro de la mesa, al alcance de todos.</p></article>
+
+<article class="card"><span class="tag blue">Paso 6</span><h3>Decidan quién empieza</h3><p>Jueguen a piedra, papel o tijera. Quien gane recibe la carta “SOCCER” y empieza. Quien tiene “SOCCER” tiene el balón.</p></article>
+
+<article class="card"><span class="tag blue">Paso 7</span><h3>Empiecen el primer turno</h3><p>Quien empieza roba una carta de acción y luego puede realizar las acciones permitidas. Al terminar su turno, sigan el orden de los asientos.</p></article>
+</div>
+<div class="info"><strong>¿Todo listo?</strong> Cada persona tiene una carta de rol y cinco de acción. Quien empieza tiene “SOCCER”. Los dos grupos de cartas de marcador están separados, el mazo común de cartas especiales está listo y todos conocen el orden de los turnos.</div>
+
+</section>
+
+<section class="section" id="overview">
+    <h2>2 — OBJETIVO Y GOLES</h2>
+    <p class="lead"><strong>Tu equipo gana al eliminar al portero rival.</strong> El portero queda eliminado al recibir su cuarto gol. Los demás roles siguen en juego sin importar cuántos goles reciban.</p>
+    <div class="grid">
+
+<article class="card">
+        <h3>“PLAYER” · “DEFENDER” · “FORWARD” · “MIDFIELDER”</h3>
+        <div class="track">
+          <div class="stage"><strong>1</strong><small>Si sigue oculto</small></div>
+          <div class="stage"><strong>2</strong><small>Si sigue oculto</small></div>
+          <div class="stage reveal"><strong>3</strong><small>Muestra tu rol</small></div>
+          <div class="stage"><strong>4+</strong><small>Sigues en juego</small></div>
+        </div>
+        <p>Cuando recibas 3 goles, muestra tu carta de rol. Sigues en la partida y puedes jugar tus turnos y usar tu habilidad. Los goles recibidos <strong>nunca te eliminan</strong>.</p>
+      </article>
+
+<article class="card">
+        <h3>“GOALKEEPER”</h3>
+        <div class="track">
+          <div class="stage"><strong>1</strong><small>Si sigue oculto</small></div>
+          <div class="stage"><strong>2</strong><small>Si sigue oculto</small></div>
+          <div class="stage reveal"><strong>3</strong><small>Muestra tu rol</small></div>
+          <div class="stage out"><strong>4</strong><small>Eliminado</small></div>
+        </div>
+        <p>El portero muestra su carta de rol al recibir el tercer gol. Sigue en juego con 3 goles en contra y queda eliminado al recibir el cuarto.</p>
+      </article>
+    </div>
+    <div class="rule"><strong>Mostrar tu rol no te elimina.</strong> Si revelas tu identidad, sigues en la partida. Todos pueden jugar sus turnos y usar sus habilidades aunque los demás conozcan su rol.</div>
+    <div class="info"><strong class="ss-aside">Lleva dos cuentas por jugador.</strong> Anota los goles que recibe y los goles válidos que marca. La carta “SOCCER” solo indica quién tiene el balón. No sirve para contar goles.</div>
+
+</section>
+
+<section class="section" id="turns">
+<h2>3 — SIGUE ESTOS PASOS EN CADA TURNO</h2>
+<div class="steps">
+
+<article class="step"><span class="n">1</span><b>Roba 1 carta de acción</b><p>Al empezar tu turno, roba la carta superior del mazo de acción, salvo que debas saltarte el turno por “YELLOW CARD”.</p></article>
+
+<article class="step"><span class="n">2</span><b>Mira quién tiene el balón</b><p>Comprueba quién tiene “SOCCER”. Solo puedes disparar o pasar si tienes el balón, a menos que una carta indique lo contrario.</p></article>
+
+<article class="step"><span class="n">3</span><b>Elige tus acciones</b><p>Puedes jugar cartas de acción, usar tu habilidad, pasar el balón o jugar una carta especial que hayas ganado cuando su efecto lo permita. Resuelve cada acción antes de empezar otra.</p></article>
+
+<article class="step"><span class="n">4</span><b>Termina tu turno</b><p>Cuando termines, di <em>«Termino mi turno».</em> Le toca al siguiente jugador según el orden de los asientos, salvo que una carta lo cambie. Si ese jugador tiene pendiente una sanción de “YELLOW CARD”, se salta el turno normal sin robar. La sanción termina al saltarse ese turno. Nadie puede jugar otra “YELLOW CARD” contra él mientras siga sancionado.</p></article>
+</div>
+<div class="grid">
+
+<article class="card"><h3>Si tienes “SOCCER”</h3><p>Juega “SHOOT” para disparar contra un rival o pasa el balón gratis a un compañero. El pase no inicia el turno normal de tu compañero ni termina el tuyo. Si usas la asistencia del mediocampista, tu compañero puede jugar “SHOOT” de inmediato.</p></article>
+
+<article class="card"><h3>Si no tienes “SOCCER”</h3><p>Juega “TACKLE” para quitarle el balón a otro jugador, incluso a un compañero, o realiza otra acción permitida.</p></article>
+</div>
+<div class="rule"><strong class="ss-aside">Tú decides qué hacer en tu turno.</strong> Después de robar puedes realizar varias acciones. Puedes usar tu habilidad activa una vez y jugar una sola “YELLOW CARD” en tu turno. También puedes terminar sin jugar cartas de acción. Disparar, pasar, defender con éxito, contraatacar o cambiar de posesión no termina tu turno. Cuando se resuelvan todas las respuestas, puedes seguir jugando hasta que anuncies el final de tu turno. “KICKOFF” sí transfiere el turno. Si queda eliminado un portero, la partida termina de inmediato.</div>
+<div class="info">Puedes defender, bloquear y contraatacar durante el turno de otra persona, incluso si tienes pendiente una sanción de “YELLOW CARD”. Estas respuestas no te dan un turno normal ni un robo adicional. Si se agota el mazo de acción, barajen los descartes de acción para formar un mazo nuevo.</div>
+
+</section>
+
+<section class="section" id="attack-flow">
+<h2>4 — ATAQUE, DEFENSA Y RESULTADO</h2>
+<div class="example"><h3>Ataque normal · Resuelve las respuestas en orden</h3><div class="sequence"><span class="seat">“SHOOT”</span><span class="arrow">→</span><span class="seat green">“DEFENSE”</span><span class="arrow">→</span><span class="seat">“DRIBBLE PAST”</span><span class="arrow">→</span><span class="seat green">“BLOCK”</span></div></div>
+<ol><li>Quien tiene el balón juega “SHOOT” y elige a un rival como objetivo del disparo.</li><li>El rival elegido o un compañero suyo puede jugar una “DEFENSE”. Si nadie juega “DEFENSE”, es gol.</li><li>Si alguien juega “DEFENSE”, quien disparó puede continuar el ataque con “DRIBBLE PAST”. Si no lo hace, la defensa detiene el disparo.</li><li>Si el atacante juega “DRIBBLE PAST”, el equipo que defiende puede jugar un “BLOCK”. Si nadie juega “BLOCK”, es gol. “DEFENSE” no detiene “DRIBBLE PAST”.</li><li>Si alguien juega “BLOCK”, el ataque se detiene. Quien lo detuvo recibe “SOCCER”.</li></ol>
+<div class="grid">
+<article class="card"><h3>Si es gol</h3><p>Entrega “SOCCER” al jugador al que iba dirigido el disparo. Resuelve “VAR REVIEW” antes de anotar el gol, revelar roles, dar premios o declarar la victoria. Si “VAR REVIEW” anula el gol, el jugador al que iba dirigido el disparo recibe o conserva “SOCCER”. Las cartas de acción usadas siguen en los descartes.</p></article>
+<article class="card"><h3>Si la defensa detiene el ataque</h3><p>Quien detuvo el ataque recibe “SOCCER” y puede jugar “COUNTERATTACK” de inmediato para disparar contra un rival sin usar “SHOOT”. No puede hacerlo si “CORNER KICK” tiene prioridad o si el ataque que detuvo ya venía de un tiro de esquina.</p></article></div>
+<div class="rule"><strong>“COUNTERATTACK”:</strong> El equipo rival necesita dos cartas “DEFENSE” para detenerlo. Puede jugarlas una sola persona o dos compañeros, una cada uno. Con cero o una “DEFENSE”, es gol. Si dos compañeros detienen el contraataque juntos, deciden entre ellos quién recibe “SOCCER”. Quien la reciba puede jugar otro “COUNTERATTACK” de inmediato. Pueden repetirlo tras cada defensa exitosa si quien recupera el balón tiene “COUNTERATTACK”. “BLOCK” no detiene un contraataque.</div>
+<div class="info">Descarta las cartas de acción al resolverlas. Si se cumplen sus condiciones, las cartas de partido y las de árbitro tienen prioridad sobre las acciones pendientes. “CORNER KICK” puede interrumpir un “COUNTERATTACK” anunciado que aún no se haya resuelto. Devuelve “COUNTERATTACK” a la mano de quien lo jugó y reinicia el ataque con otra carta “SHOOT”. Una vez resueltas las respuestas, continúa el turno de quien estaba jugando hasta que anuncie que termina, salvo que acabe la partida o que “KICKOFF” transfiera el turno.</div>
+
+</section>
+
+<section class="section" id="goal-flow">
+<h2>5 — TRAS UN GOL VÁLIDO, ACTUALIZA AMBOS MARCADORES</h2>
+<p>Cada gol válido cuenta para dos personas. Quien dispara suma un gol a favor y el jugador al que iba dirigido el disparo suma un gol en contra.</p>
+<div class="grid">
+
+<article class="card"><span class="tag green">Quien dispara</span><h3>“GOALS SCORED”</h3><p>Al marcar tu primer gol, toma un +1. Con el segundo, devuelve el +1 y toma un +2. Con el tercero, devuelve el +2 y toma un +3. Por cada tres goles válidos que marques, puedes obtener una carta de partido o de árbitro si quedan disponibles. Si prefieres esperar, conserva el +3 y empieza a contar los siguientes goles por separado.</p></article>
+
+<article class="card"><span class="tag blue">Quien recibe el gol</span><h3>“GOALS AGAINST”</h3><p>Al recibir tu primer gol, toma un +1. Con el segundo, devuelve el +1 y toma un +2. Con el tercero, muestra tu rol si sigue oculto. El portero pasa a +3. Los demás devuelven sus cartas de goles en contra, pero conservan su total. El cuarto gol válido contra el portero termina la partida.</p></article>
+</div>
+<div class="info">Si falta una carta del valor necesario, combina otras por el mismo valor. Dos +1 equivalen a +2 y un +2 con un +1 equivale a +3. Devuelve las cartas anteriores al grupo correspondiente. Si faltan cartas para representar el total, anota el resto en papel. Lleva siempre por separado los goles a favor y en contra.</div>
+<div class="rule"><strong class="ss-aside">Comprueba si hay ganador.</strong> Si el portero actual del rival acaba de recibir su cuarto gol válido, tu equipo gana de inmediato. Si no, continúa el turno. Todos los demás roles siguen en juego.</div>
+
+</section>
+
+<section class="section" id="reward-flow"><h2>6 — CONSIGUE CARTAS ESPECIALES Y SIGUE JUGANDO</h2>
+<div class="grid">
+<article class="card"><h3>Revela tu rol por primera vez sin haber recibido goles</h3><p>Si aún no has recibido ningún gol y muestras tu rol por primera vez, por decisión propia o al usar tu habilidad, puedes robar una carta del mazo común de premios boca abajo. Ambos equipos comparten esas 9 cartas, 5 de partido y 4 de árbitro. Cada carta que alguien toma deja de estar disponible. Cada jugador puede recibir este premio una sola vez.</p></article>
+<article class="card"><h3>Por cada tres goles válidos que marques</h3><p>Cuando acumules tres goles propios que aún no hayas usado para un premio, puedes robar una carta del mazo común de cartas especiales. Ambos equipos roban del mismo mazo. Devuelve las cartas “GOALS SCORED” que sumen esos tres goles. Puedes repetirlo cada vez que reúnas otros tres goles, sin límite de premios.</p></article></div>
+<p>Juega cada carta especial cuando lo permitan sus reglas. Si se acaba el mazo de premios, nadie puede robar más cartas especiales. Sigan el orden de los turnos hasta que un portero quede eliminado.</p><div class="rule"><strong class="ss-aside">Fin de la partida.</strong> El equipo rival gana si tu portero recibe cuatro goles válidos o si un jugador que ya ha recibido cuatro o más pasa a ser portero por “SUBSTITUTION”. Mostrar un rol de campo no elimina a ese jugador.</div>
+</section>
+
+<section class="section" id="card-types">
+    <h2>7 — TIPOS Y NOMBRES DE LAS CARTAS</h2>
+    <p>Los cuatro modos comparten cinco tipos de cartas. Hay cartas de acción, de rol, de marcador, de partido y de árbitro. Las de marcador se dividen en “GOALS AGAINST” y “GOALS SCORED”. Hay una sola carta de balón, “SOCCER”, que se deja aparte al preparar este modo. Pasar el balón es gratis y no requiere una carta.</p>
+    <div class="grid three">
+
+<article class="type role">
+        <h3>Cartas de rol · 5 roles</h3>
+        <div class="names">“GOALKEEPER”<br>“PLAYER”<br>“DEFENDER”<br>“FORWARD”<br>“MIDFIELDER”</div>
+        <p>Hay 10 cartas de rol, una de cada rol por equipo.</p>
+      </article>
+
+<article class="type action">
+        <h3>Cartas de acción · 7 tipos</h3>
+        <div class="names">“SHOOT”<br>“DRIBBLE PAST”<br>“DEFENSE”<br>“BLOCK”<br>“TACKLE”<br>“YELLOW CARD”<br>“COUNTERATTACK”</div>
+      </article>
+
+<article class="type referee">
+        <h3>Cartas de árbitro · 4 cartas</h3>
+        <div class="names">“IDENTITY REVEAL”<br>“VAR REVIEW”<br>“PENALTY KICK”<br>“RED CARD”</div>
+        <p>Una copia de cada carta de árbitro.</p>
+      </article>
+
+<article class="type match">
+        <h3>Cartas de partido · 5 tipos</h3>
+        <div class="names">“HALFTIME”<br>“SUBSTITUTION”<br>“CORNER KICK”<br>“TEAM HUDDLE”<br>“KICKOFF”</div>
+        <p>Hay cinco cartas de partido en total, una de cada tipo.</p>
+      </article>
+
+<article class="type soccer">
+        <h3>“SOCCER” · Carta especial única</h3>
+        <div class="names">“SOCCER”</div>
+        <p>Indica quién tiene el balón. Mantenla fuera del mazo de acción.</p>
+      </article>
+<article class="type action"><h3>Cartas de marcador · 2 grupos</h3><div class="names">“GOALS AGAINST”: +1 / +2 / +3<br>“GOALS SCORED”: +1 / +2 / +3</div><p>Mantén los dos grupos separados y boca arriba, al alcance de ambos equipos.</p></article>
+    </div>
+    <div class="info"><strong class="ss-aside">Dónde va cada carta</strong> Repartan las cartas de rol. Las de acción forman el mazo de acción y su pila de descartes. Barajen juntas las 5 de partido y las 4 de árbitro para formar un solo mazo de premios boca abajo que comparten todos. Dejen “SOCCER” y ambos grupos de cartas de marcador fuera del mazo de acción.</div>
+
+</section>
+
+<section class="section" id="roles">
+    <h2>8 — ROLES Y HABILIDADES</h2>
+    <p>Hay cinco roles y un juego completo por equipo, para un total de 10 cartas de rol.</p>
+    <div class="grid">
+
+<article class="card">
+        <span class="tag blue">Carta de rol · Habilidad pasiva</span>
+        <h3>“GOALKEEPER”</h3>
+        <p>Muestra tu rol cuando recibas 3 goles. Al recibir el cuarto, quedas eliminado. Esta regla se aplica automáticamente.</p>
+      </article>
+
+<article class="card">
+        <span class="tag blue">Carta de rol · Una vez en tu turno</span>
+        <h3>“PLAYER”</h3>
+        <p>Una vez en tu turno, roba 1 carta adicional del mazo de acción. Este robo se suma al robo normal del inicio del turno.</p>
+      </article>
+
+<article class="card">
+        <span class="tag blue">Carta de rol · Una vez en tu turno</span>
+        <h3>“DEFENDER”</h3>
+        <p>Una vez en tu turno, cambia una carta “DRIBBLE PAST” de tu mano por una “DEFENSE” de los descartes.</p>
+        <p>Descarta “DRIBBLE PAST” y añade una “DEFENSE” a tu mano. Si no hay ninguna “DEFENSE” en los descartes, no puedes usar esta habilidad. Guarda “DEFENSE” para más adelante. No puedes hacer este cambio como respuesta inmediata durante el turno de otro jugador.</p>
+      </article>
+
+<article class="card">
+        <span class="tag blue">Carta de rol · Una vez en tu turno</span>
+        <h3>“FORWARD”</h3>
+        <p>Una vez en tu turno, puedes usar “DRIBBLE PAST” como “SHOOT”. Se aplican las reglas normales de “SHOOT”, incluida la de tener el balón.</p>
+      </article>
+
+<article class="card">
+        <span class="tag blue">Carta de rol · Una vez en tu turno</span>
+        <h3>“MIDFIELDER”</h3>
+        <p>Una vez en tu turno, si tienes “SOCCER”, puedes pasarla a un compañero para que juegue “SHOOT” de inmediato sin esperar su turno.</p>
+        <p>Tu compañero no roba una carta extra. Resuelvan el ataque de la forma habitual. Si hay un gol válido, se anota a quien disparó. Después continúa el turno del mediocampista. El orden normal de los turnos se mantiene.</p>
+      </article>
+    </div>
+    <div class="rule"><strong class="ss-aside">Cuándo usar tu habilidad</strong> Puedes usar tu habilidad activa una sola vez durante tu turno. Vuelve a estar disponible al inicio de tu siguiente turno normal. Muestra tu carta de rol la primera vez que uses tu habilidad. Puedes seguir usándola una vez que se conozca tu rol. La regla pasiva de eliminación del portero se aplica siempre.</div>
+    <div class="info"><strong class="ss-aside">Premio por revelar tu rol</strong> Si todavía no has recibido goles y revelas tu rol por primera vez por decisión propia o al usar tu habilidad, puedes robar una carta del mazo común de premios si quedan cartas. Solo puedes obtener este premio una vez. Si ya recibiste un gol, no te corresponde el premio.</div>
+
+</section>
+
+<section class="section" id="actions">
+    <h2>9 — CARTAS DE ACCIÓN</h2>
+    <div class="grid">
+
+<article class="card"><h3>“SHOOT”</h3><p>En tu turno, si tienes “SOCCER”, elige a un rival y dispara. También puedes disparar de inmediato si recibes una asistencia del mediocampista. Si el equipo rival no juega “DEFENSE”, es gol.</p></article>
+
+<article class="card"><h3>“DRIBBLE PAST”</h3><p>Si el rival responde a tu “SHOOT” con una defensa, puedes jugar “DRIBBLE PAST” para seguir con el mismo ataque. Solo quien disparó puede jugarla. El rival debe jugar un “BLOCK” para detenerte. Si no lo hace, es gol. “DEFENSE” no detiene “DRIBBLE PAST”.</p><p>Una vez en su turno, el delantero puede jugar “DRIBBLE PAST” como “SHOOT” y el defensa puede cambiar “DRIBBLE PAST” por una “DEFENSE” de los descartes.</p></article>
+
+<article class="card"><h3>“DEFENSE”</h3><p>Los compañeros pueden hablar y decidir quién defiende. Una “DEFENSE” detiene “SHOOT” salvo que el atacante siga con “DRIBBLE PAST”. “DEFENSE” no detiene “DRIBBLE PAST”. Para detener “COUNTERATTACK” hacen falta dos “DEFENSE”. Puede jugarlas una sola persona o dos compañeros, una cada uno.</p></article>
+
+<article class="card"><h3>“BLOCK”</h3><p>Tras defender un “SHOOT”, juega un “BLOCK” para detener “DRIBBLE PAST”. Puede hacerlo el jugador al que iba dirigido el disparo o un compañero suyo. El equipo puede decidir quién defiende. Quien bloquea con éxito recibe “SOCCER”. “BLOCK” no detiene “SHOOT” ni “COUNTERATTACK”.</p></article>
+<article class="card"><h3>“TACKLE”</h3><p>En tu turno, quítale “SOCCER” a otro jugador, sea rival o compañero. No puedes usar “TACKLE” para defender un “SHOOT”.</p></article>
+
+<article class="card"><h3>“YELLOW CARD”</h3><p>Solo puedes jugar “YELLOW CARD” en tu turno y como máximo una vez. Elige a un rival que no esté sancionado por otra “YELLOW CARD”. Se salta su próximo turno normal. En ese turno no roba, no juega cartas de acción ni especiales, no usa habilidades activas, no pasa y no ataca. La sanción termina en cuanto se salta el turno. Las sanciones no se acumulan. Nadie puede jugar otra “YELLOW CARD” contra ese jugador hasta que cumpla la sanción. Después, puede recibir otra “YELLOW CARD”. En los turnos ajenos puede responder con “DEFENSE”, “BLOCK” o “COUNTERATTACK” cuando corresponda, incluso mientras está sancionado. Por ejemplo, A juega “YELLOW CARD” contra B. B se salta su turno y la sanción termina. En su turno, C puede jugar otra “YELLOW CARD” contra B. Si C ataca a B, B aún puede defender y contraatacar.</p></article>
+
+<article class="card"><h3>“COUNTERATTACK”</h3><p>Si detienes un ataque y recuperas el balón, puedes jugar “COUNTERATTACK” de inmediato para disparar contra un rival. No necesitas “SHOOT”. El equipo contrario debe jugar 2 cartas “DEFENSE” para detener el contraataque. Puede jugarlas una sola persona o dos compañeros, una cada uno.</p><p>Para detener “COUNTERATTACK” con una defensa normal se necesitan dos cartas “DEFENSE”. Si se puede jugar “CORNER KICK”, tiene prioridad sobre un “COUNTERATTACK” pendiente y lo devuelve a la mano de su dueño. Tras detener un “COUNTERATTACK” con dos “DEFENSE”, quien recibe “SOCCER” puede jugar otro “COUNTERATTACK” de inmediato. Cada nuevo “COUNTERATTACK” exige otras dos “DEFENSE”. Continúen hasta que haya gol o quien recuperó el balón decida no contraatacar. El contraataque es un disparo directo, sin la secuencia normal de “SHOOT” y “DRIBBLE PAST”. No puedes detenerlo con “BLOCK”.</p></article>
+    </div>
+    <div class="rule"><strong>“COUNTERATTACK” · Se necesitan 2 cartas “DEFENSE”</strong><ul><li><strong>0 “DEFENSE”:</strong> El contraataque termina en gol.</li><li><strong>1 “DEFENSE”:</strong> El contraataque termina en gol. La carta “DEFENSE” jugada va a los descartes de acción.</li><li><strong>2 “DEFENSE”:</strong> El contraataque queda detenido. Una persona puede jugar las dos cartas o dos compañeros pueden jugar una cada uno. Ambas cartas van a los descartes de acción.</li></ul>Resuelvan el gol y la posesión como de costumbre. Si dos compañeros juegan una “DEFENSE” cada uno, deciden entre los dos quién recibe “SOCCER”.</div>
+    <div class="example"><h3>“COUNTERATTACK” y defensa en equipo</h3><p style="color:#e1edf7;margin:0">A ataca. D detiene el ataque, recupera el balón y juega “COUNTERATTACK” de inmediato. Si A y su compañero C juegan una “DEFENSE” cada uno, detienen el contraataque. Si su equipo solo juega una “DEFENSE”, es gol.</p><div class="sequence"><span class="seat">A ataca</span><span class="arrow">→</span><span class="seat green">D · “DEFENSE”</span><span class="arrow">→</span><span class="seat green">D · “COUNTERATTACK”</span><span class="arrow">→</span><span class="seat">A + C · 2 “DEFENSE”</span></div><p style="color:#e1edf7;margin:8px 0 0">El contraataque no da un turno normal ni un robo adicional. Aunque A pierda “SOCCER”, sigue siendo su turno y puede realizar más acciones permitidas. Solo cuando A dice <em>«Termino mi turno»</em> empieza el turno normal de B, salvo que una carta transfiera el turno o termine la partida.</p></div>
+    <div class="example"><h3>Secuencia de un ataque normal</h3><div class="sequence"><span class="seat">“SHOOT”</span><span class="arrow">→</span><span class="seat green">“DEFENSE”</span><span class="arrow">→</span><span class="seat">“DRIBBLE PAST”</span><span class="arrow">→</span><span class="seat green">“BLOCK”</span></div><p style="color:#e1edf7;margin:8px 0 0">Sin “DEFENSE” hay gol. Tras “DEFENSE”, si no hay “DRIBBLE PAST”, se detiene el ataque. Tras “DRIBBLE PAST”, si no hay “BLOCK”, es gol. Si se juega “BLOCK”, se detiene el ataque.</p></div><div class="info"><strong class="ss-aside">Posesión y descartes</strong> Tras un gol válido, quien lo recibe se queda con “SOCCER”. Si se detiene el ataque, quien lo detuvo se queda con “SOCCER”. Si dos compañeros detienen juntos un “COUNTERATTACK”, deciden quién de los dos recibe “SOCCER”. Descarten boca arriba las cartas de acción ya resueltas. Cuando se agote el mazo de acción, barajen solo sus descartes. Retiren del juego de forma permanente “RED CARD” y las 3 cartas “YELLOW CARD” usadas para pagarla. Esas cuatro cartas y las cartas de partido y de árbitro usadas nunca se mezclan con los descartes de acción. Mantengan los demás tipos de carta por separado.</div>
+
+</section>
+
+<section class="section" id="match-cards">
+    <h2>10 — CARTAS DE PARTIDO</h2>
+    <div class="grid">
+
+<article class="card"><span class="tag gold">Carta de partido</span><h3>“HALFTIME”</h3><p>En tu turno, los dos equipos pueden repartir de nuevo sus cartas de acción entre sus propios integrantes, sin límite de intercambios. Al terminar ambos equipos, solo quien jugó “HALFTIME” roba 5 cartas de acción. Se mantienen la posesión y el orden de los turnos.</p></article>
+
+<article class="card"><span class="tag gold">Carta de partido</span><h3>“SUBSTITUTION”</h3><p>Intercambia las cartas de rol de dos compañeros. Puedes incluir al “GOALKEEPER”. Cada uno conserva su mano, sus goles a favor y en contra y su condición de rol público u oculto. Nada de esto se transfiere con la carta. Si el nuevo portero ya recibió 4 goles o más, queda eliminado de inmediato y gana el rival.</p></article>
+
+<article class="card"><span class="tag gold">Carta de partido</span><h3>“CORNER KICK”</h3><p>Si el rival detiene tu “SHOOT”, puedes jugar “CORNER KICK” de inmediato para recuperar “SOCCER” y reiniciar el ataque. “CORNER KICK” tiene prioridad sobre un “COUNTERATTACK” anunciado que aún no se haya resuelto. Devuelve ese “COUNTERATTACK” a la mano de su dueño sin aplicar su efecto. Juega otra carta “SHOOT” y sigue la secuencia normal. Se permiten “DEFENSE”, “DRIBBLE PAST” y “BLOCK”, pero detener este ataque de tiro de esquina no permite jugar “COUNTERATTACK”.</p></article>
+
+<article class="card"><span class="tag gold">Carta de partido</span><h3>“TEAM HUDDLE”</h3><p>En tu turno, los jugadores de tu equipo pueden darse e intercambiarse cartas de acción libremente. No hay límite ni hace falta dar tantas cartas como se reciben. El otro equipo no participa. Nadie roba cartas adicionales. Se mantienen la posesión y el orden de los turnos.</p></article>
+
+<article class="card"><span class="tag gold">Carta de partido</span><h3>“KICKOFF”</h3><p>En tu turno, incluso después de terminar un ataque, elige a un compañero para que haga el saque inicial. Dale “SOCCER” sin importar quién la tenga. Tu turno termina. Se saltan todos los asientos intermedios, incluso los de tus compañeros. Esos jugadores no roban ni realizan acciones normales. El compañero elegido empieza un turno normal, roba 1 carta y el juego continúa desde su asiento.</p></article>
+    </div>
+    <div class="example">
+      <h3>Ejemplo de “KICKOFF” · A, B, C, D, E, F</h3>
+      <p style="color:#e1edf7;margin:0">A usa “KICKOFF” y elige a su compañero E. E recibe “SOCCER” aunque la tuviera B, C, D o F. B, C y D se saltan sus próximos turnos. E roba 1 carta de inmediato y hace el saque inicial. Después de E, el orden es F → A → B → C → D.</p>
+      <div class="sequence">
+        <span class="seat">A</span><span class="arrow">→</span>
+        <span class="seat skip">B</span><span class="arrow">→</span>
+        <span class="seat skip">C</span><span class="arrow">→</span>
+        <span class="seat skip">D</span><span class="arrow">→</span>
+        <span class="seat green">E ⚽</span><span class="arrow">→</span>
+        <span class="seat">F</span><span class="arrow">→</span>
+        <span class="seat">A</span>
+      </div>
+    </div>
+
+</section>
+
+<section class="section" id="referee-cards">
+    <h2>11 — CARTAS DE ÁRBITRO</h2>
+    <p>Hay 4 cartas de árbitro, una por habilidad.</p>
+    <div class="grid">
+
+<article class="card"><span class="tag purple">Carta de árbitro · 1 copia</span><h3>“IDENTITY REVEAL”</h3><p>Elige a un rival y muestra su carta de rol a todos. El rival no recibe el premio por revelar su rol voluntariamente.</p></article>
+
+<article class="card"><span class="tag purple">Carta de árbitro · 1 copia</span><h3>“VAR REVIEW”</h3><p>Anula de inmediato un gol que acaba de marcar el rival, incluso si fue de “PENALTY KICK”. Nadie anota ese gol en su marcador. Usa “VAR REVIEW” antes de revelar un rol por el tercer gol, eliminar al portero por el cuarto o entregar un premio por marcar. Las cartas de acción usadas siguen en los descartes. Entrega “SOCCER” al jugador al que iba dirigido el disparo anulado. Continúa el turno de quien estaba jugando. “VAR REVIEW” no inicia un turno nuevo.</p></article>
+
+<article class="card"><span class="tag purple">Carta de árbitro · 1 copia</span><h3>“PENALTY KICK”</h3><p>Juega esta carta en tu turno. Elige al rival que defenderá el penal. Ambos eligen al mismo tiempo izquierda, centro o derecha. Si coinciden, el rival detiene el penal. Si no, es gol. No se necesitan “SHOOT” ni “DEFENSE”. “VAR REVIEW” puede anular un gol de “PENALTY KICK” antes de anotarlo. Quien defendió el penal recibe “SOCCER” tanto si lo detiene como si hay gol o se anula.</p></article>
+
+<article class="card"><span class="tag purple">Carta de árbitro · 1 copia</span><h3>“RED CARD”</h3><p>Para usar “RED CARD”, entrega al mismo tiempo 3 cartas “YELLOW CARD” de tu mano. Elige a un rival cuyo rol ya sea público y que no sea “GOALKEEPER”. Queda eliminado de inmediato. Las 3 cartas “YELLOW CARD” solo sirven para pagar el costo. No hacen que nadie se salte un turno. Pon “RED CARD” en los descartes de cartas especiales y retira de la partida las 3 “YELLOW CARD” de forma permanente. Si te falta alguna de las 3 cartas o no hay un rival que cumpla los requisitos, no puedes jugar “RED CARD”.</p></article>
+    </div>
+
+</section>
+
+<section class="section" id="rewards">
+    <h2>12 — CÓMO GANAR CARTAS DE PARTIDO Y DE ÁRBITRO</h2>
+    <p>Hay 9 cartas especiales en total, 5 de partido y 4 de árbitro. Barajen las 9 juntas y déjenlas boca abajo en un mazo de premios común para ambos equipos. Cuando te corresponda un premio, roba la carta superior del mazo. Cada carta que alguien toma deja de estar disponible. Al agotarse las 9, ya no se pueden ganar más.</p>
+    <div class="grid">
+
+<article class="card">
+        <span class="tag green">Premio 1 · Identidad</span>
+        <h3>Muestra tu rol con 0 goles en contra</h3>
+        <p>Si aún no has recibido goles, puedes mostrar tu carta de rol por decisión propia y robar una carta del mazo de premios si queda alguna. También puedes hacerlo si revelas tu rol por primera vez al usar tu habilidad.</p>
+        <p><strong>Una sola vez por jugador.</strong> Si ya recibiste 1 gol o más, no puedes obtener este premio.</p>
+      </article>
+
+<article class="card">
+        <span class="tag green">Premio 2 · Goles a favor</span>
+        <h3>Por cada 3 goles que marques</h3>
+        <p>Por cada 3 goles válidos que marques tú, puedes devolver una carta “GOALS SCORED” de +3 y robar 1 carta del mazo de premios, si quedan cartas.</p>
+        <p><strong>Tú decides si quieres hacerlo.</strong> Si lo haces, devuelve el +3 a la reserva común. Si prefieres esperar, guárdalo para después y empieza a contar los siguientes goles por separado.</p>
+      </article>
+    </div>
+    <div class="rule"><strong>Cada 3 goles válidos que marques te dan derecho a 1 premio opcional.</strong> Cada vez que acumules otros 3 goles propios sin usar, puedes volver a pedir una carta especial si queda alguna. No hay límite de premios por jugador. Cada grupo de 3 goles solo se puede usar una vez.</div>
+    <div class="info"><strong class="ss-aside">Cartas “GOALS SCORED”</strong> Con tu primer gol válido, toma un +1. Con el segundo, devuelve el +1 y toma un +2. Con el tercero, devuelve el +2 y toma un +3. Puedes usar el +3 para obtener una carta especial o guardarlo y empezar a contar otro grupo de goles. Si falta una carta, usa otras que sumen lo mismo, como dos +1 para un +2 o un +2 y un +1 para un +3. Devuelve a la reserva todas las cartas “GOALS SCORED” que uses para obtener el premio.</div>
+    <ul>
+      <li>Ambos equipos comparten un solo mazo de premios con las 5 cartas de partido y las 4 de árbitro barajadas juntas. Saca del mazo la carta que ganes. Solo puedes usarla una vez por partida. Después, déjala en una pila aparte de descartes de cartas especiales. Nunca devuelvas cartas especiales ganadas o usadas al mazo de premios ni al mazo de acción.</li>
+      <li>Si el mazo de premios se agota, ya no puedes obtener cartas especiales.</li>
+      <li>Resuelve “VAR REVIEW” antes de entregar o cambiar cartas “GOALS SCORED”. Los goles anulados no cuentan.</li>
+      <li>Solo cuentan los goles válidos que marques tú. Los goles de tus compañeros no se suman a los tuyos para obtener premios.</li>
+      <li>No puedes usar cartas “GOALS AGAINST” para conseguir cartas especiales.</li>
+      <li>Si otro jugador revela tu rol con “IDENTITY REVEAL”, no recibes el premio por mostrarlo voluntariamente.</li>
+    </ul>
+
+</section>
+
+<section class="section" id="substitution">
+    <h2>13 — EJEMPLO DE CAMBIO DE ROLES CON “SUBSTITUTION”</h2>
+    <p>Cuando dos compañeros usan “SUBSTITUTION”, intercambian sus cartas de rol. Cada uno conserva su total de goles en contra. Después del cambio, comprueben cuántos goles ha recibido cada jugador y qué implica eso para su nuevo rol.</p>
+    <div class="grid">
+
+<article class="card">
+        <h3>Antes del cambio</h3>
+        <p><strong>Jugador A ·</strong> “GOALKEEPER” · 0 goles en contra · rol oculto.</p>
+        <p><strong>Jugador B ·</strong> “PLAYER” · 3 goles en contra · rol público.</p>
+      </article>
+
+<article class="card">
+        <h3>Después del cambio</h3>
+        <p><strong>Jugador A ·</strong> “PLAYER” · sigue con 0 goles en contra y su rol sigue oculto.</p>
+        <p><strong>Jugador B ·</strong> “GOALKEEPER” · sigue con 3 goles en contra. Muestra de inmediato su nueva carta “GOALKEEPER”. Si recibe otro gol válido, será el cuarto y B quedará eliminado.</p>
+      </article>
+    </div>
+    <div class="info"><strong>Cada jugador conserva sus goles en contra aunque cambie de rol.</strong> Si pasas a ser portero, conservas los goles que ya recibiste. Si tienes 3 goles en contra, muestra de inmediato tu nueva carta “GOALKEEPER” y toma una carta “GOALS AGAINST” de +3 de la reserva común o varias que sumen lo mismo. El próximo gol válido que recibas será el cuarto y quedarás eliminado. Si ya tienes 4 o más goles en contra, muestra “GOALKEEPER” de inmediato. Quedas eliminado y el equipo rival gana.</div>
+
+</section>
+
+<section class="section" id="possession">
+    <h2>14 — “SOCCER”, PASES Y “TACKLE”</h2>
+    <div class="grid">
+
+<article class="card"><h3>“SOCCER” indica la posesión</h3><p>Quien tiene esta carta tiene el balón. La carta se mantiene fuera del mazo de acción y cambia de manos cuando cambia la posesión.</p></article>
+
+<article class="card"><h3>Pasar el balón es gratis</h3><p>En tu turno, si tienes “SOCCER”, puedes pasarla a un compañero que siga en juego sin gastar una carta. Tu compañero recibe el balón, pero su turno no empieza y el tuyo continúa. Con la asistencia del mediocampista, quien recibe el pase puede jugar “SHOOT” de inmediato. Ese disparo no le da un turno adicional.</p></article>
+
+<article class="card"><h3>Puedes usar “TACKLE” contra cualquier jugador</h3><p>En tu turno, usa “TACKLE” para quitarle “SOCCER” a cualquier jugador, incluso a alguien de tu equipo.</p></article>
+
+<article class="card"><h3>Lleva dos cuentas por separado</h3><p>Los goles recibidos determinan cuándo mostrar tu rol y cuándo queda eliminado el portero. Por cada 3 goles válidos que marques y que aún no hayas usado, puedes obtener una carta de partido o de árbitro si queda alguna. Mantén los goles a favor y en contra por separado.</p></article>
+    </div>
+
+</section>
+
+<section class="section" id="goal-trackers">
+    <h2>15 — CARTAS DE MARCADOR</h2>
+    <p>Dejen dos grupos separados de cartas de +1, +2 y +3 boca arriba, al alcance de ambos equipos. Cuando cambien varias por una carta que valga lo mismo que todas juntas, devuelvan las anteriores a la reserva. Estas cartas llevan la cuenta de cada jugador y no se usan como cartas de acción.</p>
+    <div class="grid">
+
+<article class="card"><span class="tag blue">“GOALS AGAINST”</span><h3>Goles en contra</h3><p>Con el primer gol válido que recibas, toma un +1. Con el segundo, devuelve el +1 y toma un +2. Con el tercero, muestra tu rol si sigue oculto.</p><p><strong>Si eres portero,</strong> devuelve el +2 y toma un +3. La partida termina cuando recibes el cuarto gol válido. También termina de inmediato si pasas a ser portero con 4 o más goles en contra.</p><p><strong>Si tienes otro rol,</strong> devuelve tus cartas de goles en contra al llegar a 3. Sigues en juego. Recuerda cuántos goles has recibido aunque devuelvas las cartas. Si después pasas a ser portero con “SUBSTITUTION” y tienes 3 goles en contra, muestra de inmediato tu nueva carta “GOALKEEPER” y vuelve a tomar un +3 de “GOALS AGAINST” o varias cartas que sumen lo mismo.</p></article>
+
+<article class="card"><span class="tag green">“GOALS SCORED”</span><h3>Goles que marcas tú</h3><p>Con tu primer gol válido, toma un +1. Con el segundo, cámbialo por un +2. Con el tercero, cambia el +2 por un +3. Decide si quieres usar el +3 para obtener una carta de partido o de árbitro disponible.</p><p>Devuelve las cartas “GOALS SCORED” usadas para conseguir premios a su propia reserva. Si guardas el +3, empieza a contar los siguientes goles aparte. Puedes repetirlo cada 3 goles válidos, sin límite de premios por jugador.</p></article>
+    </div>
+    <div class="rule"><strong class="ss-aside">Cambios por el mismo valor</strong> Si no hay +2, usa dos +1. Si no hay +3, usa un +2 y un +1 o tres +1. Cámbialos por una sola carta cuando esté disponible. Nunca mezcles “GOALS AGAINST” con “GOALS SCORED”. Cada premio cuesta exactamente 3 goles propios que aún no hayas usado. Si no hay suficientes cartas de marcador para indicar el total de un jugador, anoten en papel los goles restantes. Lleven por separado los goles a favor y en contra, sin contar ninguno dos veces. Los goles anotados en papel valen lo mismo que los registrados con cartas. Al obtener una carta especial, resten los tres goles usados del registro correspondiente, en cartas o en papel.</div>
+    <div class="info">Resuelve “VAR REVIEW” antes de repartir cartas de marcador, revelar un rol por un gol o declarar la victoria. Si ya anotaron un gol que luego se anula, deshagan ese cambio.</div>
+
+</section>
+
+<section class="section" id="quantities">
+    <h2>16 — CANTIDAD DE CARTAS</h2>
+    <p>Las cantidades de cartas de acción corresponden a la versión de prueba.</p>
+    <div class="grid three">
+
+<article class="card"><h3>Cartas de acción · 64</h3><p>“SHOOT” ×16<br>“DRIBBLE PAST” ×12<br>“DEFENSE” ×8<br>“BLOCK” ×6<br>“TACKLE” ×11<br>“COUNTERATTACK” ×6<br>“YELLOW CARD” ×5</p></article>
+
+<article class="card"><h3>Cartas de rol · 10</h3><p>“GOALKEEPER” ×2<br>“PLAYER” ×2<br>“FORWARD” ×2<br>“DEFENDER” ×2<br>“MIDFIELDER” ×2</p></article>
+
+<article class="card"><h3>Cartas de partido · 5</h3><p>“HALFTIME” ×1<br>“SUBSTITUTION” ×1<br>“CORNER KICK” ×1<br>“TEAM HUDDLE” ×1<br>“KICKOFF” ×1</p></article>
+
+<article class="card"><h3>Cartas de árbitro · 4</h3><p>“IDENTITY REVEAL” ×1<br>“VAR REVIEW” ×1<br>“PENALTY KICK” ×1<br>“RED CARD” ×1</p></article>
+
+<article class="card"><h3>Cartas de marcador · 26</h3><p>“GOALS AGAINST”: +1 ×8, +2 ×3, +3 ×2 (13)<br>“GOALS SCORED”: +1 ×8, +2 ×3, +3 ×2 (13)</p></article>
+
+<article class="card"><h3>“SOCCER” · 1</h3><p>“SOCCER” ×1</p><p><strong>Total de la baraja · 110 cartas.</strong></p></article>
+    </div>
+    <div class="info">Si las cartas de marcador y las combinaciones del mismo valor no alcanzan, sigan anotando en papel los goles a favor y en contra de cada jugador.</div>
+
+</section>
+
+
+
+  <a class="back" href="index.html">← Volver a todos los modos</a>
+  <div class="footer">Soccer Showdown · Nueva edición · ¿Quién es el portero?</div>
+
+</main>
+
+</body>
+</html>
